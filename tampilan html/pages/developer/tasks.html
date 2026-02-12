@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks - Project Management System</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/tasks.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="20" height="20" rx="4" fill="#2563eb" />
+                    <rect x="24" width="24" height="12" rx="4" fill="#3b82f6" />
+                    <rect x="24" y="16" width="24" height="12" rx="4" fill="#60a5fa" />
+                    <rect y="24" width="20" height="24" rx="4" fill="#1e40af" />
+                </svg>
+                <span class="logo-text">Winrus</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Cari task..." data-i18n="dash_search_placeholder">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn" id="notificationBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notification-badge">3</span>
+            </button>
+
+            <div class="user-menu">
+                <img src="" alt="User" class="user-avatar" id="userAvatar">
+                <div class="user-info">
+                    <span class="user-name" id="userName" data-i18n="loading">Loading...</span>
+                    <span class="user-role" id="userRole">...</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+
+            <a href="activity.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span data-i18n="nav_activity">Activity</span>
+            </a>
+
+            <a href="bugs.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m8 2 1.88 1.88" />
+                    <path d="M14.12 3.88 16 2" />
+                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                    <path d="M12 20v-9" />
+                    <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+                    <path d="M6 13H2" />
+                    <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+                    <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+                    <path d="M22 13h-4" />
+                    <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+                </svg>
+                <span data-i18n="nav_bugs">Bug Tracker</span>
+            </a>
+
+            <div class="nav-section-title" data-i18n="nav_workspace">WORKSPACE</div>
+
+            <a href="projects.html" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <span data-i18n="nav_boards">Boards</span>
+            </a>
+
+            <a href="members.html" class="nav-item admin-only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span data-i18n="nav_members">Members</span>
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                </svg>
+                <span data-i18n="nav_settings">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1 data-i18n="page_tasks_title">Task Board</h1>
+                <p class="page-subtitle" data-i18n="page_tasks_subtitle">Kelola dan track semua task Anda</p>
+            </div>
+            <div class="flex gap-2">
+                <select id="projectFilter" class="filter-select">
+                    <option value="all" data-i18n="filter_all_projects">All Projects</option>
+                </select>
+                <button class="btn btn-primary" id="newTaskBtn" style="display: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span data-i18n="btn_new_task">New Task</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="kanban-board">
+            <div class="kanban-column" data-status="todo">
+                <div class="column-header">
+                    <div class="column-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        <h3 data-i18n="status_todo">To Do</h3>
+                        <span class="task-count" id="todoCount">0</span>
+                    </div>
+                </div>
+                <div class="tasks-container" id="todoTasks">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </div>
+
+            <div class="kanban-column" data-status="in_progress">
+                <div class="column-header">
+                    <div class="column-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <h3 data-i18n="status_in_progress">In Progress</h3>
+                        <span class="task-count" id="inProgressCount">0</span>
+                    </div>
+                </div>
+                <div class="tasks-container" id="inProgressTasks">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </div>
+
+            <div class="kanban-column" data-status="done">
+                <div class="column-header">
+                    <div class="column-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        <h3 data-i18n="status_done">Done</h3>
+                        <span class="task-count" id="doneCount">0</span>
+                    </div>
+                </div>
+                <div class="tasks-container" id="doneTasks">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Task Detail Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content task-detail-modal">
+            <div class="modal-header">
+                <h2 id="taskModalTitle" data-i18n="modal_task_details_title">Task Details</h2>
+                <button class="modal-close" id="closeTaskModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-header">
+            <h3 data-i18n="tab_notifications">Notifications</h3>
+            <button class="btn-text" data-i18n="notif_mark_read">Mark all as read</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="notification-footer">
+            <a href="#" class="link-primary" data-i18n="notif_view_all">View all notifications</a>
+        </div>
+    </div>
+
+    <!-- Task Form Modal -->
+    <div class="modal" id="taskFormModal">
+        <div class="modal-content" style="max-width: 700px; background: white;">
+            <div class="modal-header" style="background: white; border-bottom: 1px solid var(--gray-200);">
+                <h2 id="taskFormModalTitle" style="color: var(--gray-900);" data-i18n="modal_new_task_title">New Task
+                </h2>
+                <button class="modal-close" id="closeTaskFormModal"
+                    style="background: var(--gray-100); color: var(--gray-700);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" style="background: white;">
+                <form id="taskForm">
+                    <input type="hidden" id="taskId">
+
+                    <div class="form-group">
+                        <label for="taskTitle" data-i18n="form_task_title">Task Title *</label>
+                        <input type="text" id="taskTitle" placeholder="Enter task title"
+                            data-i18n="form_task_title_placeholder" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription" data-i18n="form_task_desc">Description *</label>
+                        <textarea id="taskDescription" placeholder="Enter task description" rows="3"
+                            data-i18n="form_task_desc_placeholder" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskProject" data-i18n="form_project">Project *</label>
+                            <select id="taskProject" required>
+                                <option value="" data-i18n="select_project">Select project</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskAssignee">Assign To *</label>
+                            <select id="taskAssignee" required>
+                                <option value="admin">Admin</option>
+                                <option value="developer">Developer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskAssignee" data-i18n="form_assign_to">Assign To *</label>
+                            <select id="taskAssignee" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskPriority" data-i18n="form_priority">Priority *</label>
+                            <select id="taskPriority" required>
+                                <option value="low" data-i18n="priority_low">Low</option>
+                                <option value="medium" selected data-i18n="priority_medium">Medium</option>
+                                <option value="high" data-i18n="priority_high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDeadline" data-i18n="form_deadline">Deadline *</label>
+                        <input type="date" id="taskDeadline" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelTaskBtn"
+                            data-i18n="btn_cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span id="taskSubmitText" data-i18n="btn_create_task">Create Task</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api-config.js"></script>
+    <script src="../../assets/js/api-service.js"></script>
+    <script src="../../assets/js/i18n.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/tasks.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</body>
+
+</html>

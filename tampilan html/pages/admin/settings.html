@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Project Management System</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/settings.css">
+    <link rel="stylesheet" href="../../assets/css/boards.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="20" height="20" rx="4" fill="#2563eb" />
+                    <rect x="24" width="24" height="12" rx="4" fill="#3b82f6" />
+                    <rect x="24" y="16" width="24" height="12" rx="4" fill="#60a5fa" />
+                    <rect y="24" width="20" height="24" rx="4" fill="#1e40af" />
+                </svg>
+                <span class="logo-text">Winrus</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Cari project, task, atau user...">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn" id="notificationBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notification-badge">3</span>
+            </button>
+
+            <div class="user-menu" id="userMenuBtn">
+                <img src="" alt="User" class="user-avatar" id="userAvatar">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <span class="user-role" id="userRole">...</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+
+                <!-- User Menu Dropdown -->
+                <div class="user-menu-dropdown" id="userMenuDropdown">
+                    <div class="user-menu-header">
+                        <div class="user-menu-user-info">
+                            <img src="" alt="User" class="user-menu-avatar" id="userMenuAvatar">
+                            <div class="user-menu-details">
+                                <div class="user-menu-name" id="userMenuName">Loading...</div>
+                                <div class="user-menu-email" id="userMenuEmail">user@example.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-menu-items">
+                        <a href="profile.html" class="user-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="settings.html" class="user-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                            </svg>
+                            <span>Settings</span>
+                        </a>
+                        <div class="user-menu-divider"></div>
+                        <a href="#" class="user-menu-item logout" id="logoutMenuItem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+
+            <a href="activity.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span data-i18n="nav_activity">Activity</span>
+            </a>
+
+            <a href="bugs.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m8 2 1.88 1.88" />
+                    <path d="M14.12 3.88 16 2" />
+                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                    <path d="M12 20v-9" />
+                    <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+                    <path d="M6 13H2" />
+                    <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+                    <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+                    <path d="M22 13h-4" />
+                    <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+                </svg>
+                <span data-i18n="nav_bugs">Bug Tracker</span>
+            </a>
+
+            <div class="nav-section-title" data-i18n="nav_workspace">WORKSPACE</div>
+
+            <a href="projects.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <span data-i18n="nav_boards">Boards</span>
+            </a>
+
+            <a href="members.html" class="nav-item admin-only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span data-i18n="nav_members">Members</span>
+            </a>
+
+            <a href="settings.html" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                </svg>
+                <span data-i18n="nav_settings">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content settings-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1 data-i18n="header_settings">Settings</h1>
+                <p class="page-subtitle" data-i18n="header_subtitle">Manage your application preferences and
+                    configurations</p>
+            </div>
+        </div>
+
+        <!-- Settings Container -->
+        <div class="settings-container">
+            <!-- Settings Navigation -->
+            <div class="settings-nav">
+                <button class="settings-nav-item active" data-tab="notifications">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span data-i18n="tab_notifications">Notifications</span>
+                </button>
+                <button class="settings-nav-item" data-tab="appearance">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <span data-i18n="tab_appearance">Appearance</span>
+                </button>
+                <button class="settings-nav-item" data-tab="privacy">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <span data-i18n="tab_privacy">Privacy & Security</span>
+                </button>
+                <button class="settings-nav-item" data-tab="preferences">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                    </svg>
+                    <span data-i18n="tab_preferences">Preferences</span>
+                </button>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <!-- Notifications Tab -->
+                <div class="settings-tab active" id="notifications-tab">
+                    <h2 data-i18n="notif_title">Notification Settings</h2>
+                    <p class="tab-description" data-i18n="notif_desc">Choose what notifications you want to receive</p>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="notif_email_title">Email Notifications</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="notif_task_assign">Task Assignments</div>
+                                <div class="setting-description" data-i18n="notif_task_assign_desc">Receive email when
+                                    you're assigned to a task</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailTaskAssign" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="notif_proj_update">Project Updates</div>
+                                <div class="setting-description" data-i18n="notif_proj_update_desc">Get notified about
+                                    project status changes</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailProjectUpdate" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="notif_mention">Comments & Mentions</div>
+                                <div class="setting-description" data-i18n="notif_mention_desc">Receive notifications
+                                    when someone mentions you</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailMentions" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="notif_push_title">Push Notifications</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="notif_browser">Browser Notifications</div>
+                                <div class="setting-description" data-i18n="notif_browser_desc">Show desktop
+                                    notifications for important updates</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="pushNotifications">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="notif_sound">Sound Alerts</div>
+                                <div class="setting-description" data-i18n="notif_sound_desc">Play sound when receiving
+                                    notifications</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="soundAlerts">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <!-- Test Notification Buttons -->
+                        <div class="setting-item"
+                            style="border-top: 1px solid var(--gray-200); margin-top: var(--spacing-lg); padding-top: var(--spacing-lg);">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="notif_test">Test Notifications</div>
+                                <div class="setting-description" data-i18n="notif_test_desc">Test your notification
+                                    settings</div>
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <button class="btn-secondary" onclick="testNotificationSound()"
+                                    style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" style="margin-right: 0.25rem;">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                    <span data-i18n="btn_test_sound">Test Sound</span>
+                                </button>
+                                <button class="btn-secondary" onclick="testBrowserNotification()"
+                                    style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" style="margin-right: 0.25rem;">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    </svg>
+                                    <span data-i18n="btn_test_notif">Test Notification</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn-primary" id="saveNotifications" data-i18n="btn_save">Save Changes</button>
+                    </div>
+                </div>
+
+                <!-- Appearance Tab -->
+                <div class="settings-tab" id="appearance-tab">
+                    <h2 data-i18n="appear_title">Appearance Settings</h2>
+                    <p class="tab-description" data-i18n="appear_desc">Customize how the application looks</p>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="appear_theme">Theme</h3>
+                        <div class="theme-options">
+                            <div class="theme-option active" data-theme="light">
+                                <div class="theme-preview light-theme">
+                                    <div class="theme-preview-header"></div>
+                                    <div class="theme-preview-content"></div>
+                                </div>
+                                <div class="theme-name" data-i18n="theme_light">Light</div>
+                            </div>
+                            <div class="theme-option" data-theme="dark">
+                                <div class="theme-preview dark-theme">
+                                    <div class="theme-preview-header"></div>
+                                    <div class="theme-preview-content"></div>
+                                </div>
+                                <div class="theme-name" data-i18n="theme_dark">Dark</div>
+                            </div>
+                            <div class="theme-option" data-theme="auto">
+                                <div class="theme-preview auto-theme">
+                                    <div class="theme-preview-header"></div>
+                                    <div class="theme-preview-content"></div>
+                                </div>
+                                <div class="theme-name" data-i18n="theme_auto">Auto</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="appear_display">Display</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="appear_compact">Compact Mode</div>
+                                <div class="setting-description" data-i18n="appear_compact_desc">Reduce spacing for a
+                                    more compact layout</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="compactMode">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="appear_anim">Show Animations</div>
+                                <div class="setting-description" data-i18n="appear_anim_desc">Enable smooth transitions
+                                    and animations</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="showAnimations" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn-primary" id="saveAppearance" data-i18n="btn_save">Save Changes</button>
+                    </div>
+                </div>
+
+                <!-- Privacy Tab -->
+                <div class="settings-tab" id="privacy-tab">
+                    <h2 data-i18n="privacy_title">Privacy & Security</h2>
+                    <p class="tab-description" data-i18n="privacy_desc">Control your privacy and security settings</p>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="privacy_section">Privacy</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="privacy_visible">Profile Visibility</div>
+                                <div class="setting-description" data-i18n="privacy_visible_desc">Allow others to view
+                                    your profile</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profileVisibility" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="privacy_status">Activity Status</div>
+                                <div class="setting-description" data-i18n="privacy_status_desc">Show when you're online
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="activityStatus" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="security_section">Security</h3>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="security_sessions">Active Sessions</div>
+                                <div class="setting-description" data-i18n="security_sessions_desc">Manage your active
+                                    login sessions</div>
+                            </div>
+                            <button class="btn-secondary" id="viewSessionsBtn" data-i18n="btn_view_sessions">View
+                                Sessions</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn-primary" id="savePrivacy" data-i18n="btn_save">Save Changes</button>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="settings-tab" id="preferences-tab">
+                    <h2 data-i18n="pref_title">Preferences</h2>
+                    <p class="tab-description" data-i18n="pref_desc">Customize your workflow preferences</p>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="pref_general">General</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="pref_lang">Language</div>
+                                <div class="setting-description" data-i18n="pref_lang_desc">Choose your preferred
+                                    language</div>
+                            </div>
+                            <select class="form-select" id="language">
+                                <option value="id" selected>Bahasa Indonesia</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="pref_timezone">Timezone</div>
+                                <div class="setting-description" data-i18n="pref_timezone_desc">Set your local timezone
+                                </div>
+                            </div>
+                            <select class="form-select" id="timezone">
+                                <option value="Asia/Jakarta" selected>Asia/Jakarta (GMT+7)</option>
+                                <option value="Asia/Singapore">Asia/Singapore (GMT+8)</option>
+                                <option value="UTC">UTC (GMT+0)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 data-i18n="pref_dashboard">Dashboard</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="pref_view">Default View</div>
+                                <div class="setting-description" data-i18n="pref_view_desc">Choose your default
+                                    dashboard view</div>
+                            </div>
+                            <select class="form-select" id="defaultView">
+                                <option value="grid" selected data-i18n="view_grid">Grid View</option>
+                                <option value="list" data-i18n="view_list">List View</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title" data-i18n="pref_refresh">Auto-refresh</div>
+                                <div class="setting-description" data-i18n="pref_refresh_desc">Automatically refresh
+                                    dashboard data</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoRefresh">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn-primary" id="savePreferences" data-i18n="btn_save">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- 2FA Setup Modal -->
+    <div class="modal" id="twoFAModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Enable Two-Factor Authentication</h3>
+                <button class="modal-close" onclick="close2FAModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Scan this QR code with your authenticator app:
+                </p>
+
+                <!-- QR Code Placeholder -->
+                <div style="display: flex; justify-content: center; margin: 1.5rem 0;">
+                    <div
+                        style="width: 200px; height: 200px; background: var(--gray-100); border: 2px dashed var(--gray-300); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--gray-400);">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                </div>
+
+                <p style="margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--gray-600);">Or enter this key
+                    manually:</p>
+                <p
+                    style="font-family: monospace; background: var(--gray-100); padding: 0.75rem; border-radius: var(--radius-md); text-align: center; font-weight: 600; margin-bottom: 1.5rem;">
+                    XXXX-XXXX-XXXX-XXXX</p>
+
+                <div class="form-group">
+                    <label for="verificationCode">Enter 6-digit verification code:</label>
+                    <input type="text" id="verificationCode" class="form-input" placeholder="000000" maxlength="6"
+                        pattern="[0-9]{6}">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="close2FAModal()">Cancel</button>
+                <button class="btn-primary" onclick="verify2FA()">Verify & Enable</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Sessions Modal -->
+    <div class="modal" id="sessionsModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3>Active Sessions</h3>
+                <button class="modal-close" onclick="closeSessionsModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; color: var(--gray-600);">Manage devices that are currently logged into
+                    your account:</p>
+                <div id="sessionsList">
+                    <!-- Sessions will be loaded here by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeSessionsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button class="btn-text">Mark all as read</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="notification-footer">
+            <a href="#" class="link-primary">View all notifications</a>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/i18n.js"></script>
+    <script src="../../assets/js/api-config.js"></script>
+    <script src="../../assets/js/api-service.js"></script>
+    <script src="../../assets/js/notifications.js"></script>
+    <script src="../../assets/js/settings.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</body>
+
+</html>

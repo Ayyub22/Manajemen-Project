@@ -1,0 +1,5 @@
+<!-- This is a placeholder file. In production, replace with actual MP3 audio file -->
+<!-- You can use a free notification sound from: -->
+<!-- - https://notificationsounds.com/ -->
+<!-- - https://freesound.org/ -->
+<!-- For now, we'll use Web Audio API to generate a simple beep sound -->

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Detail - Project Management System</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/project-detail.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="20" height="20" rx="4" fill="#2563eb" />
+                    <rect x="24" width="24" height="12" rx="4" fill="#3b82f6" />
+                    <rect x="24" y="16" width="24" height="12" rx="4" fill="#60a5fa" />
+                    <rect y="24" width="20" height="24" rx="4" fill="#1e40af" />
+                </svg>
+                <span class="logo-text">Winrus</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Cari project, task, atau user...">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn" id="notificationBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notification-badge" style="display: none;">0</span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown">
+                <div class="notification-header">
+                    <h3 data-i18n="tab_notifications">Notifications</h3>
+                    <button class="btn-text" data-i18n="notif_mark_read">Mark all as read</button>
+                </div>
+                <div class="notification-list" id="notificationList">
+                    <!-- Notifications will be loaded here -->
+                </div>
+                <div class="notification-footer">
+                    <a href="#" class="link-primary" data-i18n="notif_view_all">View all notifications</a>
+                </div>
+            </div>
+
+            <div class="user-menu" id="userMenuBtn">
+                <img src="" alt="User" class="user-avatar" id="userAvatar">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <span class="user-role" id="userRole">...</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+
+                <!-- User Menu Dropdown -->
+                <div class="user-menu-dropdown" id="userMenuDropdown">
+                    <div class="user-menu-header">
+                        <div class="user-menu-user-info">
+                            <img src="" alt="User" class="user-menu-avatar" id="userMenuAvatar">
+                            <div class="user-menu-details">
+                                <div class="user-menu-name" id="userMenuName">Loading...</div>
+                                <div class="user-menu-email" id="userMenuEmail">user@example.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-menu-items">
+                        <a href="profile.html" class="user-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="settings.html" class="user-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                            </svg>
+                            <span>Settings</span>
+                        </a>
+                        <div class="user-menu-divider"></div>
+                        <a href="#" class="user-menu-item logout" id="logoutMenuItem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="activity.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span>Activity</span>
+            </a>
+
+            <a href="bugs.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m8 2 1.88 1.88" />
+                    <path d="M14.12 3.88 16 2" />
+                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                    <path d="M12 20v-9" />
+                    <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+                    <path d="M6 13H2" />
+                    <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+                    <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+                    <path d="M22 13h-4" />
+                    <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+                </svg>
+                <span>Bug Tracker</span>
+            </a>
+
+            <div class="nav-section-title">WORKSPACE</div>
+
+            <a href="projects.html" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>Boards</span>
+            </a>
+
+            <a href="members.html" class="nav-item admin-only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span>Members</span>
+            </a>
+
+            <a href="settings.html" class="nav-item admin-only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content project-detail-page">
+        <!-- Project Banner -->
+        <div class="project-banner" id="projectBanner">
+            <div class="project-banner-content">
+                <h1 class="project-banner-title" id="projectBannerTitle">Loading...</h1>
+                <p class="project-banner-subtitle">Team TRM</p>
+                <button class="add-task-btn" id="addTaskBtn" style="display: none;">
+                    Add Task
+                </button>
+            </div>
+            <div class="project-banner-illustration">
+                <img src="../../assets/images/Project Detail.png" alt="Project Detail Illustration">
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="project-detail-content-grid">
+            <!-- Activity Feed -->
+            <div class="activity-feed-section">
+                <div id="activityFeed" class="activity-feed">
+                    <!-- Activities will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="project-sidebar-right">
+                <!-- Time Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title" data-i18n="widget_time">Time</h3>
+                    <div class="widget-content">
+                        <div class="time-display" id="currentTime">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Priority Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title" data-i18n="widget_priority">Priority</h3>
+                    <div class="widget-content">
+                        <button class="add-priority-btn" id="addPriorityBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span data-i18n="btn_add_priority">Add Priority</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reminder Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title" data-i18n="widget_reminder">Reminder</h3>
+                    <div class="widget-content" id="reminderList">
+                        <!-- Reminders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Task Modal -->
+    <div class="task-modal-overlay" id="taskModalOverlay" style="display: none;">
+        <div class="task-modal">
+            <form id="taskForm" class="task-form">
+                <input type="hidden" id="taskId" value="">
+                <input type="hidden" id="taskProjectId" value="">
+
+                <div class="form-group">
+                    <input type="text" id="taskTitle" class="form-input" placeholder="Title *"
+                        data-i18n="label_task_title" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="taskDescription" class="form-input form-textarea" rows="5"
+                        placeholder="Description (Optional)" data-i18n="placeholder_description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" id="taskDeadline" class="form-input" placeholder="Deadline *"
+                        data-i18n="label_deadline" required>
+                </div>
+
+
+                <!-- Hidden fields for default values -->
+                <input type="hidden" id="taskPriority" value="medium">
+                <input type="hidden" id="taskStatus" value="todo">
+
+                <!-- Assign Developer Dropdown -->
+                <div class="form-group">
+                    <label for="taskAssignedTo"
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #374151;">
+                        Assign To Developer
+                    </label>
+                    <select id="taskAssignedTo" class="form-input"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.875rem;">
+                        <option value="">-- Select Developer --</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+
+                <!-- Add File Button -->
+                <div class="add-file-section">
+                    <button type="button" class="add-file-btn" id="addFileBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span data-i18n="btn_add_file_optional">Add File (Optional)</span>
+                    </button>
+                    <input type="file" id="taskFileInput" style="display: none;" multiple>
+                </div>
+
+                <!-- File List (hidden initially) -->
+                <div class="task-files-list" id="taskFilesList" style="display: none;">
+                    <!-- Files will be added here dynamically -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-add-task" data-i18n="modal_add_task">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api-config.js"></script>
+    <script src="../../assets/js/api-service.js"></script>
+    <script src="../../assets/js/data.js"></script>
+    <script src="../../assets/js/i18n.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/project-detail.js"></script>
+</body>
+
+</html>

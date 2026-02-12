@@ -1,0 +1,591 @@
+/* Bug Tracker Page Styles */
+.bugs-page {
+    background: #f3f6fd;
+    /* Light blue-ish gray background from image */
+    padding: 2rem 3rem;
+    min-height: calc(100vh - 80px);
+    /* Adjust based on header height */
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #2563eb;
+    /* Primary blue */
+    margin: 0 0 0.5rem 0;
+}
+
+.page-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    /* Slate 500 */
+    margin: 0;
+    font-weight: 400;
+}
+
+#reportBugBtn {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+#reportBugBtn:hover {
+    background-color: #2563eb;
+}
+
+/* Bug Statistics Cards */
+.bug-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.bug-stat-card {
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    color: white;
+    height: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gradients matching reference image - all cards use similar blue gradient */
+.stat-open {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.stat-progress {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+}
+
+.stat-resolved {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+/* Glossy effect overlay */
+.bug-stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.stat-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2.5;
+    color: #ffffff;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    z-index: 1;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #ffffff;
+    opacity: 0.95;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+.stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+}
+
+/* Bug List Container */
+.bug-list-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    padding: 2rem;
+    min-height: 400px;
+    /* Ensure it looks substantial like the screenshot */
+}
+
+.bug-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* Spacing between items */
+}
+
+.bug-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    transition: none;
+    position: relative;
+}
+
+/* Bug Icon (Project Logo) */
+.bug-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bug-icon svg {
+    color: white;
+    width: 24px;
+    height: 24px;
+}
+
+/* Icon backgrounds */
+.bug-icon.icon-yellow {
+    background-color: #fbbf24;
+    /* Amber-400 */
+}
+
+.bug-icon.icon-red {
+    background-color: #f87171;
+    /* Red-400 */
+}
+
+.bug-icon.icon-green {
+    background-color: #4ade80;
+    /* Green-400 */
+}
+
+.bug-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.25rem;
+}
+
+.bug-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1e293b;
+    /* Slate 800 */
+    margin-bottom: 0.35rem;
+}
+
+/* Meta Data Line */
+.bug-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.75rem;
+    color: #64748b;
+    /* Slate 500 */
+    margin-bottom: 0.5rem;
+}
+
+.bug-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.bug-meta-item svg {
+    width: 14px;
+    height: 14px;
+    color: #94a3b8;
+    /* Slate 400 */
+    stroke-width: 2;
+}
+
+.bug-description {
+    font-size: 0.85rem;
+    color: #64748b;
+    /* Slate 500 */
+    line-height: 1.4;
+}
+
+/* Status Badges */
+.bug-status {
+    padding: 0.3rem 1rem;
+    border-radius: 4px;
+    /* More rectangular radius like pill but less rounded */
+    font-size: 0.8rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    border-radius: 20px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.bug-status.status-progress {
+    background-color: #ffedd5;
+    /* Orange 100 */
+    color: #f97316;
+    /* Orange 500 */
+}
+
+.bug-status.status-open {
+    background-color: #fee2e2;
+    /* Red 100 */
+    color: #ef4444;
+    /* Red 500 */
+}
+
+.bug-status.status-resolved {
+    background-color: #dcfce7;
+    /* Green 100 */
+    color: #22c55e;
+    /* Green 500 */
+}
+
+.bug-actions {
+    margin-left: 1rem;
+    height: 42px;
+    /* Match icon height for alignment */
+    display: flex;
+    align-items: center;
+}
+
+.bug-action-btn {
+    color: #94a3b8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.bug-action-btn:hover {
+    color: #ef4444;
+    /* Red on hover */
+}
+
+.bug-action-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .bug-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .bugs-page {
+        padding: 1.5rem;
+    }
+
+    .bug-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .bug-item {
+        flex-wrap: wrap;
+    }
+
+    .bug-actions {
+        margin-left: auto;
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: #64748b;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #1e293b;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.modal-footer .btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-footer .btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+.modal-footer .btn-primary {
+    background: #3b82f6;
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-footer .btn-primary:hover {
+    background: #2563eb;
+}
+
+/* ===== DARK MODE STYLES ===== */
+body.dark-mode .bugs-page {
+    background: #18181b;
+}
+
+body.dark-mode .page-header h1 {
+    color: #60a5fa;
+}
+
+body.dark-mode .page-subtitle {
+    color: #a1a1aa;
+}
+
+body.dark-mode .bug-list-container {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+}
+
+body.dark-mode .bug-title {
+    color: #fafafa;
+}
+
+body.dark-mode .bug-description {
+    color: #a1a1aa;
+}
+
+body.dark-mode .bug-meta {
+    color: #a1a1aa;
+}
+
+body.dark-mode .bug-meta-item svg {
+    color: #71717a;
+}
+
+body.dark-mode .bug-action-btn {
+    color: #a1a1aa;
+}
+
+body.dark-mode .bug-action-btn:hover {
+    color: #ef4444;
+}
+
+body.dark-mode .modal-container {
+    background: #27272a;
+}
+
+body.dark-mode .modal-header {
+    border-bottom-color: #3f3f46;
+}
+
+body.dark-mode .modal-header h3 {
+    color: #fafafa;
+}
+
+body.dark-mode .modal-close {
+    color: #a1a1aa;
+}
+
+body.dark-mode .modal-close:hover {
+    color: #fafafa;
+}
+
+body.dark-mode .form-group label {
+    color: #d4d4d8;
+}
+
+body.dark-mode .form-group input[type="text"],
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background: #18181b;
+    border-color: #3f3f46;
+    color: #fafafa;
+}
+
+body.dark-mode .form-group input[type="text"]:focus,
+body.dark-mode .form-group select:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: var(--primary-500);
+}
+
+body.dark-mode .modal-footer {
+    border-top-color: #3f3f46;
+}
+
+body.dark-mode .modal-footer .btn-secondary {
+    background: #3f3f46;
+    color: #fafafa;
+}
+
+body.dark-mode .modal-footer .btn-secondary:hover {
+    background: #52525b;
+}

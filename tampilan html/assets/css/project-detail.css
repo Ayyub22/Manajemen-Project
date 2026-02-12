@@ -1,0 +1,688 @@
+/* ===== PROJECT DETAIL PAGE ===== */
+
+.project-detail-page {
+    background: #f3f6fd;
+    padding: 0;
+}
+
+/* Project Banner */
+.project-banner {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 16px;
+    padding: 3rem;
+    margin: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+}
+
+.project-banner-content {
+    flex: 1;
+    z-index: 2;
+}
+
+.project-banner-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 0.5rem 0;
+}
+
+.project-banner-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.add-task-btn {
+    margin-top: 1.5rem;
+    padding: 0.625rem 1.5rem;
+    background: white;
+    color: #3b82f6;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.add-task-btn:hover {
+    background: #f8fafc;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.add-task-btn:active {
+    transform: translateY(0);
+}
+
+.project-banner-illustration {
+    width: 400px;
+    height: 200px;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.project-banner-illustration svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Content Grid */
+.project-detail-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    padding: 0 3rem 3rem 3rem;
+}
+
+/* Activity Feed Section */
+.activity-feed-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all 0.2s;
+}
+
+.activity-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.activity-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-icon svg {
+    width: 24px;
+    height: 24px;
+    color: white;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-author {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+}
+
+.activity-text {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.activity-timestamp {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+/* Right Sidebar */
+.project-sidebar-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sidebar-widget {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.widget-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 1rem 0;
+}
+
+.widget-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Time Display */
+.time-display {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e293b;
+    padding: 0.75rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Add Priority Button */
+.add-priority-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.add-priority-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #475569;
+}
+
+/* Reminder Item */
+.reminder-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.reminder-item:hover {
+    background: #f1f5f9;
+}
+
+.reminder-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: white;
+    font-weight: 600;
+}
+
+.reminder-content {
+    flex: 1;
+}
+
+.reminder-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.125rem;
+}
+
+.reminder-meta {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* Task Modal */
+.task-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 4rem;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.task-modal {
+    background: #3b82f6;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 820px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    color: #1e293b;
+    background: white;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.form-input::placeholder {
+    color: #94a3b8;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+/* Date input styling */
+.form-input[type="date"] {
+    position: relative;
+    cursor: pointer;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Add File Section */
+.add-file-section {
+    margin-top: 0.5rem;
+}
+
+.add-file-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    transition: all 0.2s;
+}
+
+.add-file-btn:hover {
+    opacity: 0.8;
+}
+
+.add-file-btn svg {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    padding: 2px;
+    color: #3b82f6;
+}
+
+/* Task Files List */
+.task-files-list {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+}
+
+.task-file-item {
+    background: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.task-file-item:last-child {
+    margin-bottom: 0;
+}
+
+.task-file-name {
+    font-size: 0.875rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.task-file-remove {
+    background: #ef4444;
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.task-file-remove:hover {
+    background: #dc2626;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    padding-top: 0;
+    border-top: none;
+}
+
+.btn-add-task {
+    background: white;
+    color: #3b82f6;
+    border: none;
+    padding: 0.875rem 2.5rem;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-add-task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-add-task:active {
+    transform: translateY(0);
+}
+
+
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Activity Card Actions */
+.activity-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.action-btn {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.action-btn-edit {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.action-btn-edit:hover {
+    background: #bfdbfe;
+}
+
+.action-btn-delete {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.action-btn-delete:hover {
+    background: #fecaca;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .project-detail-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-sidebar-right {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        display: grid;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+        margin: 1.5rem;
+    }
+
+    .project-banner-title {
+        font-size: 1.875rem;
+    }
+
+    .project-banner-illustration {
+        width: 100%;
+        max-width: 300px;
+        height: 150px;
+        margin-top: 1.5rem;
+    }
+
+    .project-detail-content-grid {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+        gap: 1.5rem;
+    }
+}
+
+/* ===== DARK MODE STYLES ===== */
+body.dark-mode .project-detail-page {
+    background: #18181b;
+}
+
+body.dark-mode .activity-card,
+body.dark-mode .sidebar-widget {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+}
+
+body.dark-mode .activity-card:hover {
+    border-color: var(--primary-500);
+}
+
+body.dark-mode .activity-author {
+    color: #fafafa;
+}
+
+body.dark-mode .activity-text {
+    color: #d4d4d8;
+}
+
+body.dark-mode .activity-timestamp {
+    color: #a1a1aa;
+}
+
+body.dark-mode .widget-title {
+    color: #fafafa;
+}
+
+body.dark-mode .time-display {
+    background: #18181b;
+    color: #fafafa;
+}
+
+body.dark-mode .add-priority-btn {
+    background: #18181b;
+    border-color: #52525b;
+    color: #a1a1aa;
+}
+
+body.dark-mode .add-priority-btn:hover {
+    background: #3f3f46;
+    border-color: #71717a;
+    color: #d4d4d8;
+}
+
+body.dark-mode .reminder-item {
+    background: #18181b;
+}
+
+body.dark-mode .reminder-item:hover {
+    background: #3f3f46;
+}
+
+body.dark-mode .reminder-title {
+    color: #fafafa;
+}
+
+body.dark-mode .reminder-meta {
+    color: #a1a1aa;
+}
+
+body.dark-mode .task-modal {
+    background: #1e40af;
+}
+
+body.dark-mode .form-input {
+    background: #27272a;
+    color: #fafafa;
+    border: 1px solid #3f3f46;
+}
+
+body.dark-mode .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}
+
+body.dark-mode .form-input::placeholder {
+    color: #71717a;
+}
+
+body.dark-mode .task-files-list {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .task-file-item {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+}
+
+body.dark-mode .task-file-name {
+    color: #fafafa;
+}
+
+body.dark-mode .btn-secondary {
+    background: #3f3f46;
+    color: #fafafa;
+}
+
+body.dark-mode .btn-secondary:hover {
+    background: #52525b;
+    color: #fafafa;
+}
+
+body.dark-mode .action-btn-edit {
+    background: #1e40af;
+    color: #93c5fd;
+}
+
+body.dark-mode .action-btn-edit:hover {
+    background: #1e3a8a;
+}
+
+body.dark-mode .action-btn-delete {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+body.dark-mode .action-btn-delete:hover {
+    background: #991b1b;
+}

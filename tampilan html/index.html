@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Project Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="20" height="20" rx="4" fill="#2563eb" />
+                        <rect x="24" width="24" height="12" rx="4" fill="#3b82f6" />
+                        <rect x="24" y="16" width="24" height="12" rx="4" fill="#60a5fa" />
+                        <rect y="24" width="20" height="24" rx="4" fill="#1e40af" />
+                    </svg>
+                </div>
+                <h1>Project Management System</h1>
+                <p>Kelola proyek Anda dengan mudah dan efisien</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Login Sebagai</label>
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin" checked>
+                            <div class="role-card">
+                                <div class="role-icon admin-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                        <path d="M2 17l10 5 10-5" />
+                                        <path d="M2 12l10 5 10-5" />
+                                    </svg>
+                                </div>
+                                <div class="role-info">
+                                    <h3>Admin</h3>
+                                    <p>Kelola proyek & tim</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="developer">
+                            <div class="role-card">
+                                <div class="role-icon developer-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="16 18 22 12 16 6" />
+                                        <polyline points="8 6 2 12 8 18" />
+                                    </svg>
+                                </div>
+                                <div class="role-info">
+                                    <h3>Developer</h3>
+                                    <p>Lihat & kerjakan task</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Masuk</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </form>
+
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Admin: admin / admin123</p>
+                <p>Developer: developer / dev123</p>
+            </div>
+        </div>
+
+        <div class="login-illustration">
+            <div class="floating-card card-1">
+                <div class="card-header"></div>
+                <div class="card-body"></div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="card-header"></div>
+                <div class="card-body"></div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="card-header"></div>
+                <div class="card-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api-config.js"></script>
+    <script src="assets/js/api-service.js"></script>
+    <script src="assets/js/login.js"></script>
+</body>
+
+</html>

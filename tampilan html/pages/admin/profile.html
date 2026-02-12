@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Project Management System</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/profile.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="20" height="20" rx="4" fill="#2563eb" />
+                    <rect x="24" width="24" height="12" rx="4" fill="#3b82f6" />
+                    <rect x="24" y="16" width="24" height="12" rx="4" fill="#60a5fa" />
+                    <rect y="24" width="20" height="24" rx="4" fill="#1e40af" />
+                </svg>
+                <span class="logo-text">Winrus</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Cari project, task, atau user..." data-i18n="dash_search_placeholder">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn" id="notificationBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notification-badge">3</span>
+            </button>
+
+            <div class="user-menu" id="userMenuBtn">
+                <img src="" alt="User" class="user-avatar" id="userAvatar">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <span class="user-role" id="userRole">...</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+
+                <!-- User Menu Dropdown -->
+                <div class="user-menu-dropdown" id="userMenuDropdown">
+                    <div class="user-menu-header">
+                        <div class="user-menu-user-info">
+                            <img src="" alt="User" class="user-menu-avatar" id="userMenuAvatar">
+                            <div class="user-menu-details">
+                                <div class="user-menu-name" id="userMenuName">Loading...</div>
+                                <div class="user-menu-email" id="userMenuEmail">user@example.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-menu-items">
+                        <a href="profile.html" class="user-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <span data-i18n="menu_profile">My Profile</span>
+                        </a>
+                        <a href="settings.html" class="user-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                            </svg>
+                            <span data-i18n="nav_settings">Settings</span>
+                        </a>
+                        <div class="user-menu-divider"></div>
+                        <a href="#" class="user-menu-item logout" id="logoutMenuItem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            <span data-i18n="menu_logout">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+
+            <a href="activity.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span data-i18n="nav_activity">Activity</span>
+            </a>
+
+            <a href="bugs.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m8 2 1.88 1.88" />
+                    <path d="M14.12 3.88 16 2" />
+                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                    <path d="M12 20v-9" />
+                    <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+                    <path d="M6 13H2" />
+                    <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+                    <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+                    <path d="M22 13h-4" />
+                    <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+                </svg>
+                <span data-i18n="nav_bugs">Bug Tracker</span>
+            </a>
+
+            <div class="nav-section-title" data-i18n="nav_workspace">WORKSPACE</div>
+
+            <a href="projects.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <span data-i18n="nav_boards">Boards</span>
+            </a>
+
+            <a href="members.html" class="nav-item admin-only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span data-i18n="nav_members">Members</span>
+            </a>
+
+            <a href="settings.html" class="nav-item admin-only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                </svg>
+                <span data-i18n="nav_settings">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content profile-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1 data-i18n="page_profile_title">My Profile</h1>
+                <p class="page-subtitle" data-i18n="profile_subtitle">Manage your personal information and preferences
+                </p>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-container">
+            <!-- Profile Header Card -->
+            <div class="profile-header-card">
+                <div class="profile-cover"></div>
+                <div class="profile-header-content">
+                    <div class="profile-avatar-section">
+                        <div class="profile-avatar-wrapper">
+                            <img src="" alt="Profile" class="profile-avatar-large" id="profileAvatarLarge">
+                            <button class="avatar-edit-btn" id="avatarEditBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="profile-header-info">
+                        <h2 id="profileName">Loading...</h2>
+                        <p id="profileRole">Loading...</p>
+                        <p id="profileEmail">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Details Grid -->
+            <div class="profile-details-grid">
+                <!-- Personal Information -->
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3 data-i18n="label_personal_info">Personal Information</h3>
+                        <button class="btn-text" id="editPersonalBtn" data-i18n="btn_edit">Edit</button>
+                    </div>
+                    <div class="profile-card-body">
+                        <div class="info-group">
+                            <label data-i18n="label_fullname">Full Name</label>
+                            <input type="text" id="fullName" class="form-input" disabled>
+                        </div>
+                        <div class="info-group">
+                            <label data-i18n="label_username">Username</label>
+                            <input type="text" id="username" class="form-input" disabled>
+                        </div>
+                        <div class="info-group">
+                            <label data-i18n="label_email">Email Address</label>
+                            <input type="email" id="email" class="form-input" disabled>
+                        </div>
+                        <div class="info-group">
+                            <label data-i18n="label_phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="Not set"
+                                data-i18n="placeholder_phone" disabled>
+                        </div>
+                        <div class="profile-card-actions" id="personalActions" style="display: none;">
+                            <button class="btn-secondary" id="cancelPersonalBtn" data-i18n="btn_cancel">Cancel</button>
+                            <button class="btn-primary" id="savePersonalBtn" data-i18n="btn_save_changes">Save
+                                Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Information -->
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3 data-i18n="label_account_info">Account Information</h3>
+                    </div>
+                    <div class="profile-card-body">
+                        <div class="info-row">
+                            <span class="info-label" data-i18n="label_role">Role</span>
+                            <span class="info-value" id="accountRole">Loading...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label" data-i18n="label_member_since">Member Since</span>
+                            <span class="info-value" id="memberSince">Loading...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label" data-i18n="label_last_login">Last Login</span>
+                            <span class="info-value" id="lastLogin">Just now</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label" data-i18n="label_account_status">Account Status</span>
+                            <span class="badge-success" data-i18n="status_active">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Stats -->
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3 data-i18n="label_activity_stats">Activity Statistics</h3>
+                    </div>
+                    <div class="profile-card-body">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon" style="background: #dbeafe; color: #2563eb;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="projectsCount">0</div>
+                                    <div class="stat-label" data-i18n="stat_projects">Projects</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M9 11l3 3L22 4" />
+                                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="tasksCount">0</div>
+                                    <div class="stat-label" data-i18n="stat_tasks">Tasks</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="completionRate">0%</div>
+                                    <div class="stat-label" data-i18n="stat_completion">Completion</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Password -->
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3 data-i18n="label_change_password">Change Password</h3>
+                    </div>
+                    <div class="profile-card-body">
+                        <div class="info-group">
+                            <label data-i18n="label_current_password">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-input"
+                                placeholder="Enter current password" data-i18n="placeholder_current_password">
+                        </div>
+                        <div class="info-group">
+                            <label data-i18n="label_new_password">New Password</label>
+                            <input type="password" id="newPassword" class="form-input" placeholder="Enter new password"
+                                data-i18n="placeholder_new_password">
+                        </div>
+                        <div class="info-group">
+                            <label data-i18n="label_confirm_password">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-input"
+                                placeholder="Confirm new password" data-i18n="placeholder_confirm_password">
+                        </div>
+                        <button class="btn-primary" id="changePasswordBtn" data-i18n="btn_update_password">Update
+                            Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-header">
+            <h3 data-i18n="tab_notifications">Notifications</h3>
+            <button class="btn-text" data-i18n="notif_mark_read">Mark all as read</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="notification-footer">
+            <a href="#" class="link-primary" data-i18n="notif_view_all">View all notifications</a>
+        </div>
+    </div>
+
+    <script src="../../assets/js/i18n.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/profile.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</body>
+
+</html>
